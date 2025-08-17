@@ -1,0 +1,58 @@
+------------------------------------------------DIM-
+ACTION_NAME	;Start
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;ClockShow;type=Remains;format=00:00
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Tesla_Soundtrack_Fixed.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+------------------------------------------------DIM-
+ACTION_NAME	;End
+EXECUTE		;ClockFreeze
+EXECUTE		;SerialSend;cmd={01#00#12#00000110#}
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;RfidReader
+TRIGGER_SUSPEND	;MapSwitch
+TRIGGER_SUSPEND	;PressPlate
+------------------------------------------------DIM-
+ACTION_NAME	;HintPressed
+TRIGGER_CONFIG	;HintButton
+EXECUTE		;TimerStart;name=HintDuration
+EXECUTE		;SerialSend;cmd={01#00#14#00000001#}
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;HintExpired
+TRIGGER_CONFIG	;HintDuration
+EXECUTE		;SerialSend;cmd={01#00#15#00000001#}
+TRIGGER_ENABLE	;HintButton
+TRIGGER_SUSPEND	;HintDuration
+------------------------------------------------DIM-
+ACTION_NAME	;Win
+TRIGGER_CONFIG	;RfidReader
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;SerialSend;cmd={01#00#12#00000110#}
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;BtnWinNow
+------------------------------------------------DIM-
+ACTION_NAME	;WinByGM
+TRIGGER_CONFIG	;BtnWinNow
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;SerialSend;cmd={01#00#12#00000110#}
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;RfidReader
+------------------------------------------------DIM-
+ACTION_NAME	;Quit
+TRIGGER_CONFIG	;BtnQuit
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+------------------------------------------------DIM-
+ACTION_NAME	;OpenSecretDoor
+TRIGGER_CONFIG	;PressPlate
+EXECUTE		;SerialSend;cmd={01#00#14#00000010#}
+------------------------------------------------DIM-
+ACTION_NAME	;OpenMap
+TRIGGER_CONFIG	;MapSwitch
+EXECUTE		;SerialSend;cmd={01#00#14#00001000#}

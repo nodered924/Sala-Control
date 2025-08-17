@@ -1,0 +1,55 @@
+------------------------------------------------DIM-
+ACTION_NAME	;Start
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Back2school.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;SerialSend;cmd={01#00#12#00000010#}
+EXECUTE		;ClockShow;type=Remains;format=00:00
+------------------------------------------------DIM-
+ACTION_NAME	;End
+EXECUTE		;SerialSend;cmd={01#00#12#00000100#}
+TRIGGER_SUSPEND	;CodeLock
+------------------------------------------------DIM-
+ACTION_NAME	;Hint
+TRIGGER_CONFIG	;HintButton
+EXECUTE		;TimerStart;name=HintDuration
+EXECUTE		;SerialSend;cmd={01#00#14#00000001#}
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;HintExpired
+TRIGGER_CONFIG	;HintDuration
+EXECUTE		;SerialSend;cmd={01#00#15#00000001#}
+TRIGGER_ENABLE	;HintButton
+TRIGGER_SUSPEND	;HintDuration
+------------------------------------------------DIM-
+ACTION_NAME	;Win
+TRIGGER_CONFIG	;CodeLock
+EXECUTE		;SerialSend;cmd={01#00#12#00000100#}
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;ClockFreeze
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;BtnWinNow
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;BtnPause
+------------------------------------------------DIM-
+ACTION_NAME	;WinByGM
+TRIGGER_CONFIG	;BtnWinNow
+EXECUTE		;SerialSend;cmd={01#00#12#00000100#}
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;ClockFreeze
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;CodeLock
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;BtnPause
+------------------------------------------------DIM-
+ACTION_NAME	;Pause
+TRIGGER_CONFIG	;BtnPause
+EXECUTE		;SerialSend;cmd={01#00#15#00000010#}
+------------------------------------------------DIM-
+ACTION_NAME	;Resume
+TRIGGER_CONFIG	;BtnResume
+EXECUTE		;SerialSend;cmd={01#00#14#00000010#}
+------------------------------------------------DIM-
+ACTION_NAME	;Quit
+TRIGGER_CONFIG	;BtnQuit
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}

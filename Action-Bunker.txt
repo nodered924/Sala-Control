@@ -1,0 +1,95 @@
+------------------------------------------------DIM-
+ACTION_NAME	;Start
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;ClockShow;type=Remains;format=00:00
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\bunker_soundtrack.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+------------------------------------------------DIM-
+ACTION_NAME	;End
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Tsar_bomba.mp4;ch=0;from=0;vol=100;loop=No;to_front=Yes
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;DoorOpenTimer
+TRIGGER_SUSPEND	;DoorSwitchDown
+TRIGGER_SUSPEND	;ProjectorOnTimer
+TRIGGER_SUSPEND	;RedButton
+TRIGGER_SUSPEND	;BtnWinNow
+------------------------------------------------DIM-
+ACTION_NAME	;AfterEnd
+TRIGGER_CONFIG	;MediaEndedCh0
+EXECUTE		;ClockShow;type=Remains;format=00:00
+EXECUTE		;SerialSend;cmd={01#00#12#00000010#}
+------------------------------------------------DIM-
+ACTION_NAME	;HintPressed
+TRIGGER_CONFIG	;HintButton
+EXECUTE		;TimerStart;name=HintDuration
+EXECUTE		;SerialSend;cmd={01#00#14#00000001#}
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;HintExpired
+TRIGGER_CONFIG	;HintDuration
+EXECUTE		;SerialSend;cmd={01#00#15#00000001#}
+TRIGGER_ENABLE	;HintButton
+TRIGGER_SUSPEND	;HintDuration
+------------------------------------------------DIM-
+ACTION_NAME	;OpenDoor
+TRIGGER_CONFIG	;DoorSwitchUp
+EXECUTE		;SerialSend;cmd={01#00#14#00000010#}
+TRIGGER_SUSPEND	;DoorSwitchUp
+------------------------------------------------DIM-
+ACTION_NAME	;DoorIsOn
+TRIGGER_CONFIG	;DoorSwitchDown
+EXECUTE		;TimerStart;name=DoorOpenTimer
+TRIGGER_SUSPEND	;DoorSwitchDown
+------------------------------------------------DIM-
+ACTION_NAME	;DoorOpenTimeExpired
+TRIGGER_CONFIG	;DoorOpenTimer
+EXECUTE		;SerialSend;cmd={01#00#15#00000010#}
+TRIGGER_ENABLE	;DoorSwitchUp
+TRIGGER_ENABLE	;DoorSwitchDown
+TRIGGER_SUSPEND	;DoorOpenTimer
+------------------------------------------------DIM-
+ACTION_NAME	;ProjectorOn
+TRIGGER_CONFIG	;GrenadeSwitch
+EXECUTE		;TimerStart;name=ProjectorOnTimer
+EXECUTE		;SerialSend;cmd={01#00#14#00000100#}
+TRIGGER_SUSPEND	;GrenadeSwitch
+------------------------------------------------DIM-
+ACTION_NAME	;ProjectorOnExpired
+TRIGGER_CONFIG	;ProjectorOnTimer
+EXECUTE		;SerialSend;cmd={01#00#15#00000100#}
+TRIGGER_ENABLE	;GrenadeSwitch
+TRIGGER_SUSPEND	;ProjectorOnTimer
+------------------------------------------------DIM-
+ACTION_NAME	;Win
+TRIGGER_CONFIG	;RedButton
+EXECUTE		;SerialSend;cmd={01#00#12#00000010#}
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;ProjectorOnTimer
+TRIGGER_SUSPEND	;DoorOpenTimer
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;BtnWinNow
+TRIGGER_SUSPEND	;DoorSwitchDown
+TRIGGER_SUSPEND	;GrenadeSwitch
+TRIGGER_SUSPEND	;DoorSwitchUp
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;WinByGM
+TRIGGER_CONFIG	;BtnWinNow
+EXECUTE		;SerialSend;cmd={01#00#12#00000010#}
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;ProjectorOnTimer
+TRIGGER_SUSPEND	;DoorOpenTimer
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;RedButton
+TRIGGER_SUSPEND	;DoorSwitchDown
+TRIGGER_SUSPEND	;GrenadeSwitch
+TRIGGER_SUSPEND	;DoorSwitchUp
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;Quit
+TRIGGER_CONFIG	;BtnQuit
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}

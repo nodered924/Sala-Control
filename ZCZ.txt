@@ -1,0 +1,145 @@
+---------------------------------------------------------------------
+----- Use underscores in texts, instead of spaces --------------
+----------------------------------------------------------------
+WORKSTATION	;Badajoz
+----------------------------------------------------------------
+ROOM_NAME	;Bunker
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Bunker_hover.jpg
+CLOCK_FONT	;Digital_Dismay
+CLOCK_FONTSIZE	;250
+CLOCK_FORECOLOR	;Red
+CLOCK_BACKCOLOR	;Black
+COM_PORT_NAME	;COM3
+GAME_TIME	;3600
+MINUTE_ADD_FROM	;3300
+MESSAGE_BOX	;x=1;y=1;width=834;height=299;font_size=120
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=7;y=4;width=638;height=595;timer_to_watch=HintDuration
+INPUT_0		;Hint_Button
+INPUT_1		;Door_Switch
+INPUT_2		;Grenade_Switch
+INPUT_3		;Red_Button
+OUTPUT_0	;text=Hint_Lamp;cmd={01#00#15#00000001#}
+OUTPUT_1	;text=Door;cmd={01#00#15#00000010#}
+OUTPUT_2	;text=Projector;cmd={01#00#15#00000100#}
+----------------------------------------------------------------
+ROOM_NAME	;Prison
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Logo.jpg
+CLOCK_FONT	;Digital_Dismay
+CLOCK_FONTSIZE	;250
+CLOCK_FORECOLOR	;Black
+CLOCK_BACKCOLOR	;White
+COM_PORT_NAME	;COM3
+GAME_TIME	;4800
+MINUTE_ADD_FROM	;4800
+MESSAGE_BOX	;x=1;y=1;width=638;height=253;font_size=27
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=43;y=31;width=793;height=589;timer_to_watch=HintDuration
+INPUT_0		;RFID_Reader
+OUTPUT_0	;text=Door;cmd={01#00#15#00000001#}
+----------------------------------------------------------------
+ROOM_NAME	;BackToSchool
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Back2School_hover.jpg
+CLOCK_FONT	;Digital_Dismay
+CLOCK_FONTSIZE	;250
+CLOCK_FORECOLOR	;Red
+CLOCK_BACKCOLOR	;Black
+COM_PORT_NAME	;COM3
+GAME_TIME	;3600
+MINUTE_ADD_FROM	;3300
+MESSAGE_BOX	;x=1;y=1;width=488;height=305;font_size=113
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=1;y=1;width=634;height=652;timer_to_watch=HintDuration
+INPUT_0		;Hint_Button
+INPUT_1		;Code_Lock
+OUTPUT_0	;text=Hint_Lamp;cmd={01#00#15#00000001#}
+OUTPUT_1	;text=Clock;cmd={01#00#15#00000010#}
+OUTPUT_2	;text=Door;cmd={01#00#15#00000100#}
+----------------------------------------------------------------
+ROOM_NAME	;Bank
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Bank_hover.jpg
+CLOCK_FONT	;Digital_Dismay
+CLOCK_FONTSIZE	;360
+CLOCK_FORECOLOR	;Red
+CLOCK_BACKCOLOR	;Black
+COM_PORT_NAME	;COM3
+GAME_TIME	;3600
+MINUTE_ADD_FROM	;3300
+MESSAGE_BOX	;x=1;y=1;width=638;height=253;font_size=67
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=28;y=22;width=793;height=589;timer_to_watch=HintDuration
+INPUT_0		;Hint_Button
+INPUT_1		;Radio_Button
+INPUT_2		;Final_safe_open
+OUTPUT_0	;text=Hint_Lamp;cmd={01#00#15#00000001#}
+OUTPUT_1	;text=Clock;cmd={01#00#15#00000010#}
+OUTPUT_2	;text=Motion_sensor_enable;cmd={01#00#15#00000100#}
+----------------------------------------------------------------
+ROOM_NAME	;Tesla
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Bunker_hover.jpg
+CLOCK_FONT	;Digital_Dismay
+CLOCK_FONTSIZE	;250
+CLOCK_FORECOLOR	;Red
+CLOCK_BACKCOLOR	;Black
+COM_PORT_NAME	;COM3
+GAME_TIME	;3600
+MINUTE_ADD_FROM	;3300
+MESSAGE_BOX	;x=1;y=1;width=767;height=297;font_size=132
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=1;y=1;width=582;height=509;timer_to_watch=HintDuration
+INPUT_0		;Hint_Lamp
+INPUT_1		;Pressure_Plate
+INPUT_2		;Rfid_Reader
+INPUT_3		;Map_Switch
+OUTPUT_0	;text=Hint_Lamp;cmd={01#00#15#00000001#}
+OUTPUT_1	;text=Secret_Door;cmd={01#00#15#00000010#}
+OUTPUT_2	;text=Main_Door;cmd={01#00#15#00000100#}
+OUTPUT_3	;text=Map_Magnet;cmd={01#00#15#00001000#}
+----------------------------------------------------------------
+ROOM_NAME	;Zodiac
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Bank_hover.jpg
+CLOCK_FONT	;Digital_Dismay
+CLOCK_FONTSIZE	;250
+CLOCK_FORECOLOR	;Red
+CLOCK_BACKCOLOR	;Black
+COM_PORT_NAME	;COM3
+GAME_TIME	;3600
+MINUTE_ADD_FROM	;3300
+MESSAGE_BOX	;x=1;y=1;width=669;height=219;font_size=65
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=1;y=1;width=662;height=579;timer_to_watch=HintDuration
+INPUT_0		;Hint_Lamp
+INPUT_1		;Map_Switch
+INPUT_2		;Fridge_Magnets
+INPUT_3		;Clapp_Sense
+INPUT_4		;Code_Lock
+OUTPUT_0	;text=Hint_Lamp;cmd={01#00#15#00000001#}
+OUTPUT_1	;text=Map_Magnet;cmd={01#00#15#00000010#}
+OUTPUT_2	;text=Fridge_Magnet;cmd={01#00#15#00000100#}
+OUTPUT_3	;text=Clapp_Magnet;cmd={01#00#15#00001000#}
+OUTPUT_4	;text=Door;cmd={01#00#15#00010000#}
+OUTPUT_5	;text=Monkies_Magnet;cmd={01#00#15#00100000#}
+OUTPUT_6	;text=Bed;cmd={01#00#15#01000000#}
+OUTPUT_7	;text=Flash_Lamp;cmd={01#00#15#10000000#}
+----------------------------------------------------------------
+ROOM_NAME	;Zombie
+ROOM_LOGO	;C:\VB\ActionBuilder\Resources\Zombie_hover.jpg
+CLOCK_FONT	;Arial
+CLOCK_FONTSIZE	;150
+CLOCK_FORECOLOR	;White
+CLOCK_BACKCOLOR	;Black
+COM_PORT_NAME	;COM3
+GAME_TIME	;3601
+MINUTE_ADD_FROM	;3300
+MESSAGE_BOX	;x=9;y=8;width=742;height=206;font_size=63
+MESSAGE_BOX_BEEP;C:\VB\ActionBuilder\Resources\Windows_Ding.wav
+HINT_BOX	;x=15;y=13;width=1680;height=1050;timer_to_watch=HintDuration
+INPUT_0		;Hint_button
+INPUT_1		;Central_ventilation_switch
+OUTPUT_0	;text=Hint_Lamp;cmd={01#00#15#00000001#}
+OUTPUT_1	;text=Normal_Light_off;cmd={01#00#15#00000010#}
+OUTPUT_2	;text=Emergency_Light_on;cmd={01#00#15#00000100#}
+OUTPUT_3	;text=Monitor_off;cmd={01#00#15#00001000#}
+OUTPUT_4	;text=Smoke_machine_on;cmd={01#00#15#00010000#}
+OUTPUT_5	;text=Smoke;cmd={01#00#15#00100000#}
+----------------------------------------------------------------

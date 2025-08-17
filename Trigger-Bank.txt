@@ -1,0 +1,90 @@
+----------------------------------------------------
+----KEYBOARD TRIGGERS:------------------------------
+----------------------------------------------------
+----TIMER TRIGGERS:---------------------------------
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;HintDuration
+ValidFrom	;0
+ValidTo		;0
+Time		;00:10:00
+----------------------------------------------------
+----SERIAL TRIGGERS:--------------------------------
+----------------------------------------------------
+TRIGGER_TYPE	;SER
+Name		;HintButton
+ValidFrom	;0
+ValidTo		;0
+InputType	;DIG
+Position	;0
+Edge		;RISING
+----------------------------------------------------
+TRIGGER_TYPE	;SER
+Name		;FinalSafe
+ValidFrom	;1
+ValidTo		;1
+InputType	;DIG
+Position	;2
+Edge		;RISING
+----------------------------------------------------
+TRIGGER_TYPE	;SER
+Name		;RadioButton
+ValidFrom	;0
+ValidTo		;0
+InputType	;DIG
+Position	;1
+Edge		;RISING
+----------------------------------------------------
+----DESKTOP TRIGGERS:-------------------------------
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnStart
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnQuit
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnWinNow
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnPause
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnResume
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput0
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput1
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput2
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput3
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput4
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput5
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput6
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput7
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh0
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh1
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh2
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh3
+----------------------------------------------------

@@ -1,0 +1,92 @@
+------------------------------------------------CTL-
+ACTION_NAME	;Start
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Zombie_Movie_Final_gg.mp4;ch=0;from=0;vol=100;loop=No;to_front=Yes
+EXECUTE		;TimerStart;name=NormalLight
+------------------------------------------------CTL-
+ACTION_NAME	;End
+EXECUTE		;SerialSend;cmd={01#00#12#00000010#}
+EXECUTE		;TimerStart;name=Loose
+EXECUTE		;ClockFreeze
+EXECUTE		;ClockShow;type=Remains;format=00:00:00
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;CentralVentilationSwitch
+TRIGGER_SUSPEND	;BtnWinNow
+------------------------------------------------CTL-
+ACTION_NAME	;LooseExpired
+TRIGGER_CONFIG	;Loose
+EXECUTE		;SerialSend;cmd={01#00#12#00000110#}
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\loose_zombie.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+------------------------------------------------CTL-
+ACTION_NAME	;AfterLoose
+TRIGGER_CONFIG	;MediaEndedCh0
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+------------------------------------------------CTL-
+ACTION_NAME	;Win
+TRIGGER_CONFIG	;CentralVentilationSwitch
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPause;ch=0
+EXECUTE		;TimerStart;name=SmokeWaiting
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Zombie_Happy_ENDz.mp4;ch=2;from=0;vol=100;loop=No;to_front=Yes
+EXECUTE		;PreventEnd
+EXECUTE		;SerialSend;cmd={01#00#12#00010010#}
+TRIGGER_SUSPEND	;Loose
+TRIGGER_SUSPEND	;NormalLight
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;BtnWinNow
+------------------------------------------------CTL-
+ACTION_NAME	;WinByGM
+TRIGGER_CONFIG	;BtnWinNow
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPause;ch=0
+EXECUTE		;TimerStart;name=SmokeWaiting
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Zombie_Happy_ENDz.mp4;ch=2;from=0;vol=100;loop=No;to_front=Yes
+EXECUTE		;PreventEnd
+EXECUTE		;SerialSend;cmd={01#00#12#00010010#}
+TRIGGER_SUSPEND	;Loose
+TRIGGER_SUSPEND	;NormalLight
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;CentralVentilationSwitch
+------------------------------------------------CTL-
+ACTION_NAME	;AfterWinVideo
+TRIGGER_CONFIG	;MediaEndedCh2
+EXECUTE		;ClockShow;type=Remains;format=00:00:00
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+------------------------------------------------CTL-
+ACTION_NAME	;HintPressed
+TRIGGER_CONFIG	;HintButton
+EXECUTE		;TimerStart;name=HintDuration
+EXECUTE		;SerialSend;cmd={01#00#14#00000001#}
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------CTL-
+ACTION_NAME	;HintExpired
+TRIGGER_CONFIG	;HintDuration
+EXECUTE		;SerialSend;cmd={01#00#15#00000001#}
+TRIGGER_ENABLE	;HintButton
+TRIGGER_SUSPEND	;HintDuration
+------------------------------------------------CTL-
+ACTION_NAME	;NormalLightExpired
+TRIGGER_CONFIG	;NormalLight
+EXECUTE		;SerialSend;cmd={01#00#14#00001010#}
+EXECUTE		;TimerStart;name=Monitor5Sec
+------------------------------------------------CTL-
+ACTION_NAME	;Monitor5SecExpired
+TRIGGER_CONFIG	;Monitor5Sec
+EXECUTE		;SerialSend;cmd={01#00#15#00011100#}
+------------------------------------------------CTL-
+ACTION_NAME	;Smoking
+TRIGGER_CONFIG	;SmokeWaiting
+EXECUTE		;SerialSend;cmd={01#00#14#00100000#}
+EXECUTE		;TimerStart;name=SmokeTime
+------------------------------------------------CTL-
+ACTION_NAME	;SmokeEnd
+TRIGGER_CONFIG	;SmokeTime
+EXECUTE		;SerialSend;cmd={01#00#15#00100000#}
+------------------------------------------------CTL-
+ACTION_NAME	;Quit
+TRIGGER_CONFIG	;BtnQuit
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}

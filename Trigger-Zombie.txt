@@ -1,0 +1,118 @@
+----------------------------------------------------
+----KEYBOARD TRIGGERS:------------------------------
+----------------------------------------------------
+----TIMER TRIGGERS:---------------------------------
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;NormalLight
+ValidFrom	;1
+ValidTo		;1
+Time		;00:30:01
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;Loose
+ValidFrom	;1
+ValidTo		;1
+Time		;00:00:07
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;HintDuration
+ValidFrom	;0
+ValidTo		;0
+Time		;00:10:00
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;Monitor5Sec
+ValidFrom	;1
+ValidTo		;1
+Time		;00:00:05
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;SmokeWaiting
+ValidFrom	;1
+ValidTo		;1
+Time		;00:00:15
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;SmokeTime
+ValidFrom	;1
+ValidTo		;1
+Time		;00:00:02
+----------------------------------------------------
+TRIGGER_TYPE	;TMR
+Name		;Start_timer
+ValidFrom	;1
+ValidTo		;1
+Time		;00:00:01
+----------------------------------------------------
+----SERIAL TRIGGERS:--------------------------------
+----------------------------------------------------
+TRIGGER_TYPE	;SER
+Name		;CentralVentilationSwitch
+ValidFrom	;1
+ValidTo		;1
+InputType	;DIG
+Position	;1
+Edge		;RISING
+----------------------------------------------------
+TRIGGER_TYPE	;SER
+Name		;HintButton
+ValidFrom	;0
+ValidTo		;0
+InputType	;DIG
+Position	;0
+Edge		;RISING
+----------------------------------------------------
+----DESKTOP TRIGGERS:-------------------------------
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnStart
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnQuit
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnWinNow
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnPause
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnResume
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput0
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput1
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput2
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput3
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput4
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput5
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput6
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;BtnOutput7
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh0
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh1
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh2
+----------------------------------------------------
+TRIGGER_TYPE	;DSK
+Name		;MediaEndedCh3
+----------------------------------------------------

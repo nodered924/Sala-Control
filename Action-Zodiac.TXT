@@ -1,0 +1,63 @@
+------------------------------------------------DIM-
+ACTION_NAME	;Start
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;ClockShow;type=Remains;format=00:00
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\Zodiac_soundtrack.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+------------------------------------------------DIM-
+ACTION_NAME	;End
+EXECUTE		;ClockFreeze
+EXECUTE		;SerialSend;cmd={01#00#12#00010100#}
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;MapSwitch
+TRIGGER_SUSPEND	;FridgeMagnets
+TRIGGER_SUSPEND	;ClappSwitch
+------------------------------------------------DIM-
+ACTION_NAME	;Hint
+TRIGGER_CONFIG	;HintButton
+EXECUTE		;TimerStart;name=HintDuration
+EXECUTE		;SerialSend;cmd={01#00#14#00000001#}
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;HintExpired
+TRIGGER_CONFIG	;HintDuration
+EXECUTE		;SerialSend;cmd={01#00#15#00000001#}
+TRIGGER_ENABLE	;HintButton
+TRIGGER_SUSPEND	;HintDuration
+------------------------------------------------DIM-
+ACTION_NAME	;WinByGM
+TRIGGER_CONFIG	;BtnWinNow
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;ClockFreeze
+EXECUTE		;PreventEnd
+EXECUTE		;SerialSend;cmd={01#00#12#00010100#}
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;BtnWinNow
+TRIGGER_SUSPEND	;CodeLock
+------------------------------------------------DIM-
+ACTION_NAME	;Quit
+TRIGGER_CONFIG	;BtnQuit
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+------------------------------------------------DIM-
+ACTION_NAME	;Map
+TRIGGER_CONFIG	;MapSwitch
+EXECUTE		;SerialSend;cmd={01#00#14#10000010#}
+------------------------------------------------DIM-
+ACTION_NAME	;Fridge
+TRIGGER_CONFIG	;FridgeMagnets
+EXECUTE		;SerialSend;cmd={01#00#14#00000100#}
+------------------------------------------------DIM-
+ACTION_NAME	;Clapp
+TRIGGER_CONFIG	;ClappSwitch
+EXECUTE		;SerialSend;cmd={01#00#14#00001000#}
+------------------------------------------------DIM-
+ACTION_NAME	;Win
+TRIGGER_CONFIG	;CodeLock
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;ClockFreeze
+EXECUTE		;PreventEnd
+EXECUTE		;SerialSend;cmd={01#00#12#00010100#}
+TRIGGER_SUSPEND	;BtnWinNow
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton

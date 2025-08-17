@@ -1,0 +1,74 @@
+------------------------------------------------DIM-
+ACTION_NAME	;Start
+EXECUTE		;SerialSend;cmd={01#00#12#00000110#}
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\bank_robbery.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+------------------------------------------------DIM-
+ACTION_NAME	;End
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPause;ch=1
+EXECUTE		;MediaVolume;ch=0;vol=100
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;RadioButton
+------------------------------------------------DIM-
+ACTION_NAME	;HintPressed
+TRIGGER_CONFIG	;HintButton
+EXECUTE		;TimerStart;name=HintDuration
+EXECUTE		;SerialSend;cmd={01#00#14#00000001#}
+TRIGGER_SUSPEND	;HintButton
+------------------------------------------------DIM-
+ACTION_NAME	;HintExpired
+TRIGGER_CONFIG	;HintDuration
+EXECUTE		;SerialSend;cmd={01#00#15#00000001#}
+TRIGGER_ENABLE	;HintButton
+TRIGGER_SUSPEND	;HintDuration
+------------------------------------------------DIM-
+ACTION_NAME	;Win
+TRIGGER_CONFIG	;FinalSafe
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;MediaPause;ch=1
+EXECUTE		;MediaVolume;ch=0;vol=100
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;RadioButton
+TRIGGER_SUSPEND	;BtnWinNow
+------------------------------------------------DIM-
+ACTION_NAME	;WinByGM
+TRIGGER_CONFIG	;BtnWinNow
+EXECUTE		;ClockFreeze
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\win_champions.mp3;ch=0;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+EXECUTE		;MediaPause;ch=1
+EXECUTE		;MediaVolume;ch=0;vol=100
+EXECUTE		;PreventEnd
+TRIGGER_SUSPEND	;HintDuration
+TRIGGER_SUSPEND	;HintButton
+TRIGGER_SUSPEND	;RadioButton
+TRIGGER_SUSPEND	;FinalSafe
+------------------------------------------------DIM-
+ACTION_NAME	;Quit
+TRIGGER_CONFIG	;BtnQuit
+EXECUTE		;SerialSend;cmd={01#00#12#00000000#}
+------------------------------------------------DIM-
+ACTION_NAME	;RadioPlay
+TRIGGER_CONFIG	;RadioButton
+EXECUTE		;MediaPlay;file=C:\VB\ActionBuilder\MultiMediaFiles\animals_bank_robbery.mp3;ch=1;from=0;vol=100;loop=No;to_front=No
+EXECUTE		;MediaVolume;ch=0;vol=50
+TRIGGER_SUSPEND	;RadioButton
+------------------------------------------------DIM-
+ACTION_NAME	;RadioPlayEnd
+TRIGGER_CONFIG	;MediaEndedCh1
+EXECUTE		;MediaVolume;ch=0;vol=100
+TRIGGER_ENABLE	;RadioButton
+------------------------------------------------DIM-
+ACTION_NAME	;Pause
+TRIGGER_CONFIG	;BtnPause
+EXECUTE		;SerialSend;cmd={01#00#15#00000010#}
+------------------------------------------------DIM-
+ACTION_NAME	;Resume
+TRIGGER_CONFIG	;BtnResume
+EXECUTE		;SerialSend;cmd={01#00#14#00000010#}
